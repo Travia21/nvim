@@ -4,11 +4,13 @@ require("nvim-treesitter.configs").setup({
   ignore_install = {},
   modules = {},
 
-  ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "rust" },
+  ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "rust", "javascript" },
 
   highlight = {
     enable = true,
   },
+
+  indent = false,
 
   -- Setting this to true will run `:h syntax` and tree-sitter at the same time.
   -- Set this to `true` if you depend on 'syntax' being enabled (like for indentation).
@@ -20,10 +22,10 @@ require("nvim-treesitter.configs").setup({
   incremental_selection = {
     enable = true,
     keymaps = {
-      init_selection = "<Leader>hi",
-      node_incremental = "<Leader>hn",
-      node_decremental = "<Leader>hd",
-      scope_incremental = "<Leader>hs",
+      init_selection = "<Leader>ti",
+      node_incremental = "<Leader>tn",
+      node_decremental = "<Leader>td",
+      scope_incremental = "<Leader>ts",
     }
   }
 })

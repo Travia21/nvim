@@ -89,15 +89,37 @@ lspconfig.ts_ls.setup {
   settings = {
     typescript = {
       inlayHints = { includeInlayParameterNameHints = "all" },
+      format = {
+        convertTabsToSpaces = true,
+        tabSize = 4,
+        indentSize = 4,
+      },
     },
     javascript = {
       inlayHints = { includeInlayParameterNameHints = "all" },
+      format = {
+        convertTabsToSpaces = true,
+        tabSize = 4,
+        indentSize = 4,
+      },
     },
   },
   on_attach = function(client, bufnr)
     client.server_capabilities.documentFormattingProvider = false
   end,
 }
+
+vim.api.nvim_create_augroup('EcmaSettings', { clear = true })
+vim.api.nvim_create_autocmd('FileType', {
+  group = 'EcmaSettings',
+  pattern = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' },
+  callback = function()
+    vim.opt_local.colorcolumn = '100'
+    vim.opt.tabstop = 4
+    vim.opt.softtabstop = 4
+    vim.opt.shiftwidth = 4
+  end
+})
 
 -- Global mappings.
 -- See `:help vim.diagnostic.*` for documentation on any of the below functions
