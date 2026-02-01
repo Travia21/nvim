@@ -3,7 +3,9 @@
 ## Current Setup Summary
 
 **Plugin Manager:** lazy.nvim
+
 **Plugins:** 20 installed (tracked in `lazy-lock.json`)
+
 **Branch:** `windows_change`
 
 ---
@@ -186,6 +188,7 @@ vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
 ```
 
 **Pre-requisite - Install opencode:**
+
 Follow instructions at the opencode repository to install and configure your AI provider credentials.
 
 **View logs if issues occur:**
