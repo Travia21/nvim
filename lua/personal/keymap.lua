@@ -32,6 +32,14 @@ vim.keymap.set("v", "<leader>d", "\"_d")
 -- undotree
 vim.keymap.set("n", "<leader>z", vim.cmd.UndotreeToggle)
 
+-- close all windows except current
+vim.keymap.set("n", "<leader>wo", "<cmd>only<cr>", { desc = "Close other windows" })
+
+-- toggle diagnostics (red squiggly lines)
+vim.keymap.set("n", "<leader>td", function()
+  vim.diagnostic.enable(not vim.diagnostic.is_enabled())
+end, { desc = "Toggle diagnostics" })
+
 --vim.keymap.set("n", "<C-k>", "<cmd>cnext<CR>zz")
 --vim.keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz")
 vim.keymap.set("n", "<leader>k", "<cmd>lnext<CR>zz")

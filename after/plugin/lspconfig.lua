@@ -19,7 +19,31 @@ lspconfig.lua_ls.setup {
   }
 }
 
--- Setup language servers.
+-- Setup language servers --
+
+-- begin C/C++
+lspconfig.clangd.setup({
+  cmd = { 'clangd', '--background-index', '--clang-tidy', '--log=verbose' },
+  init_options = {
+    fallbackFlags = { '-std=c++20' },
+  },
+  settings = {},
+})
+
+vim.api.nvim_create_augroup('CppSettings', { clear = true })
+vim.api.nvim_create_autocmd('FileType', {
+  group = 'CppSettings',
+  pattern = { 'c', 'cpp' },
+  callback = function() -- these settings defined in LLVM c++ standard
+    vim.opt_local.colorcolumn = '100'
+    vim.opt.shiftwidth = 2
+    vim.opt.tabstop = 2
+    vim.opt.softtabstop = 2
+  end
+})
+-- end C/C++
+
+-- begin Rust
 lspconfig.rust_analyzer.setup {
   -- Server-specific settings. See `:help lspconfig-setup`
   settings = {
@@ -41,7 +65,9 @@ vim.api.nvim_create_autocmd('FileType', {
     vim.opt.shiftwidth = 4
   end
 })
+-- end Rust
 
+-- begin Java
 local util = require('lspconfig/util')
 lspconfig.jdtls.setup {
   -- Use gradle or git as project management for Java
@@ -60,6 +86,20 @@ lspconfig.jdtls.setup {
     },
   },
 }
+-- end Java
+
+-- begin Javascript
+vim.api.nvim_create_augroup('EcmaSettings', { clear = true })
+vim.api.nvim_create_autocmd('FileType', {
+  group = 'EcmaSettings',
+  pattern = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' },
+  callback = function()
+    vim.opt_local.colorcolumn = '100'
+    vim.opt.tabstop = 4
+    vim.opt.softtabstop = 4
+    vim.opt.shiftwidth = 4
+  end
+})
 
 lspconfig.eslint.setup {
   capabilities = capabilities,
@@ -108,18 +148,7 @@ lspconfig.ts_ls.setup {
     client.server_capabilities.documentFormattingProvider = false
   end,
 }
-
-vim.api.nvim_create_augroup('EcmaSettings', { clear = true })
-vim.api.nvim_create_autocmd('FileType', {
-  group = 'EcmaSettings',
-  pattern = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact' },
-  callback = function()
-    vim.opt_local.colorcolumn = '100'
-    vim.opt.tabstop = 4
-    vim.opt.softtabstop = 4
-    vim.opt.shiftwidth = 4
-  end
-})
+-- end Javascript
 
 -- Global mappings.
 -- See `:help vim.diagnostic.*` for documentation on any of the below functions
@@ -143,11 +172,11 @@ vim.api.nvim_create_autocmd('LspAttach', {
     vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
     vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)
     vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, opts)
-    vim.keymap.set('n', '<leader>wa', vim.lsp.buf.add_workspace_folder, opts)
-    vim.keymap.set('n', '<leader>wr', vim.lsp.buf.remove_workspace_folder, opts)
-    vim.keymap.set('n', '<leader>wl', function()
-      print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
-    end, opts)
+    -- vim.keymap.set('n', '<leader>wa', vim.lsp.buf.add_workspace_folder, opts)
+    -- vim.keymap.set('n', '<leader>wr', vim.lsp.buf.remove_workspace_folder, opts)
+    -- vim.keymap.set('n', '<leader>wl', function()
+    --   print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
+    -- end, opts)
     vim.keymap.set('n', '<leader>f', function()
       vim.lsp.buf.format { async = true }
     end, opts)

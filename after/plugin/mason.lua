@@ -15,8 +15,8 @@ mason_lspconfig.setup({
   ensure_installed = {
     "asm_lsp",
     "bashls",
-    "clangd",
-    "cmake",
+    "clangd", --c/c++
+    --"cmake", --c/c++
     "dockerls", --docker
     "docker_compose_language_service", --docker compose
     "eslint",

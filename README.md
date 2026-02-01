@@ -10,8 +10,5 @@ personal
 After/plugin
 - Configures each installed plugin
 
-TODO
-- Add shortcut functionality for opening a window for trouble under cursor
-
 Commands Ran
 :TSInstall rust
